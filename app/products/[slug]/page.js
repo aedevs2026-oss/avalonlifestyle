@@ -1,6 +1,9 @@
 import { notFound } from "next/navigation";
+import JsonLd from "@/components/seo/JsonLd";
 import { getProductBySlugForSite, getProductsForSite } from "@/lib/cms/products";
 import { products as staticProducts } from "@/lib/products";
+import { breadcrumbJsonLd, productJsonLd } from "@/lib/seo/jsonLd";
+import { productMetadata } from "@/lib/seo/pages";
 import ProductDetailClient from "./ProductDetailClient";
 
 export function generateStaticParams() {
@@ -10,11 +13,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const product = await getProductBySlugForSite(slug);
-  if (!product) return { title: "Product Not Found" };
-  return {
-    title: product._seoTitle || product.name,
-    description: product._seoDescription || product.description,
-  };
+  return productMetadata(product);
 }
 
 export default async function ProductPage({ params }) {
@@ -24,12 +23,24 @@ export default async function ProductPage({ params }) {
     getProductsForSite(),
   ]);
   if (!product) notFound();
+  const schema = [
+    productJsonLd(product),
+    breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Mattresses", path: "/mattresses" },
+      { name: product.name, path: `/products/${slug}` },
+    ]),
+  ];
+
   return (
-    <ProductDetailClient
-      key={slug}
-      slug={slug}
-      initialProduct={product}
-      catalogProducts={catalog}
-    />
+    <>
+      <JsonLd data={schema} />
+      <ProductDetailClient
+        key={slug}
+        slug={slug}
+        initialProduct={product}
+        catalogProducts={catalog}
+      />
+    </>
   );
 }

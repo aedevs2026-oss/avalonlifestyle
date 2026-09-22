@@ -9,11 +9,7 @@ import { assets } from "@/lib/assets";
 import { faqItems } from "@/lib/site";
 import { getResourceDownloads } from "@/lib/cms/resources";
 
-export const metadata = {
-  title: "Resources",
-  description:
-    "Knowledge for better sleep. Explore guides, brochures, videos, and FAQs to help you make the right choice.",
-};
+export { resourcesMetadata as metadata } from "@/lib/seo/pages";
 
 const resourceTypes = [
   {

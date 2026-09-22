@@ -4,11 +4,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
 import { assets } from "@/lib/assets";
 
-export const metadata = {
-  title: "About Avalon",
-  description:
-    "More than just sleep. Learn about Avalon's story, purpose, manufacturing excellence, and commitment to a brighter tomorrow.",
-};
+export { aboutMetadata as metadata } from "@/lib/seo/pages";
 
 const stats = [
   { value: "10+", label: "Years of Excellence" },

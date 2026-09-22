@@ -8,7 +8,9 @@ import Button from "@/components/ui/Button";
 import DealerMap from "@/components/sections/DealerMap";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { assets } from "@/lib/assets";
+import Link from "next/link";
 import { dealers, findDealerFeaturedCities } from "@/lib/products";
+import { cityToSlug } from "@/lib/seo/jsonLd";
 import {
   formatDistance,
   haversineKm,
@@ -368,6 +370,21 @@ export default function FindDealerClient() {
                           >
                             View Products
                           </a>
+                          <Link
+                            href={{
+                              pathname: "/contact",
+                              query: {
+                                from: "find-a-dealer",
+                                subject: "dealer",
+                                city: dealer.city || searchQuery || "",
+                                pincode: dealer.pincode || "",
+                                dealer: String(dealer.id),
+                              },
+                            }}
+                            className="flex items-center gap-1"
+                          >
+                            Send enquiry
+                          </Link>
                         </div>
                       </article>
                     );
@@ -423,11 +440,10 @@ export default function FindDealerClient() {
           />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
             {findDealerFeaturedCities.map((city) => (
-              <button
+              <Link
                 key={city.name}
-                type="button"
+                href={`/find-a-dealer/${cityToSlug(city.name)}`}
                 className="card-hover flex w-full items-center gap-4 rounded-xl border border-avalon-border bg-avalon-soft p-5 text-left"
-                onClick={() => setSearchQuery(city.name)}
               >
                 <Image
                   src={assets.findDealer.buildings}
@@ -449,7 +465,7 @@ export default function FindDealerClient() {
                   height={16}
                   className="icon-avalon-red"
                 />
-              </button>
+              </Link>
             ))}
           </div>
         </div>

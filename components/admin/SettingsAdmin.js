@@ -118,6 +118,16 @@ export default function SettingsAdmin({ companySettings, emailSettings, envStatu
           />
           <input
             className="admin-input"
+            type="email"
+            placeholder="Dealer lead fallback (if dealer has no email)"
+            value={email.dealer_lead_fallback_email || ""}
+            onChange={(e) => setEmail({ ...email, dealer_lead_fallback_email: e.target.value })}
+          />
+          <p className="text-xs text-[var(--admin-muted)]">
+            Contact enquiries go to <strong>Main enquiry email</strong>. Matching dealers (by location or city) also receive a lead email when they have an address on file, or this fallback inbox.
+          </p>
+          <input
+            className="admin-input"
             type="number"
             min={1}
             max={500}

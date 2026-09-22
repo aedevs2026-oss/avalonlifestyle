@@ -4,11 +4,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
 import { assets } from "@/lib/assets";
 
-export const metadata = {
-  title: "Why Avalon",
-  description:
-    "A better tomorrow starts tonight. Discover why thousands trust Avalon for premium sleep solutions.",
-};
+export { whyAvalonMetadata as metadata } from "@/lib/seo/pages";
 
 const values = [
   { icon: assets.listing.heart, title: "Healthier", subtitle: "People" },

@@ -27,6 +27,8 @@ export default function ResourcesDownloadCard({ title, size, image, file_url: fi
         {fileUrl ? (
           <a
             href={fileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             download
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-avalon-red text-white transition hover:bg-[#c9181f]"
             aria-label={`Download ${title}`}

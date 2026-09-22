@@ -1,7 +1,3 @@
-export const metadata = {
-  title: "Furniture",
-  description:
-    "Design spaces you'll love to live in. Explore Avalon premium sofas, couches, chairs, beds and more.",
-};
+export { furnitureMetadata as metadata } from "@/lib/seo/pages";
 
 export { default } from "./FurnitureClient";

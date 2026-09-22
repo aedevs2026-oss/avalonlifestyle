@@ -85,7 +85,17 @@ const contactFaq = [
   },
 ];
 
-export default function ContactClient({ siteConfig = defaultSiteConfig }) {
+export default function ContactClient({
+  siteConfig = defaultSiteConfig,
+  initial = {},
+}) {
+  const {
+    city: initialCity = "",
+    pincode: initialPincode = "",
+    subject: initialSubject = "",
+    dealerId: initialDealerId = "",
+    sourcePage: initialSourcePage = "/contact",
+  } = initial;
   const contactCards = buildContactCards(siteConfig);
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState(null);
@@ -108,9 +118,11 @@ export default function ContactClient({ siteConfig = defaultSiteConfig }) {
           email: data.get("email"),
           phone: data.get("phone"),
           city: data.get("city"),
+          pincode: data.get("pincode"),
           subject: data.get("subject"),
           message: data.get("message"),
-          source_page: "/contact",
+          source_page: data.get("source_page") || initialSourcePage,
+          dealer_id: data.get("dealer_id") || undefined,
           clientLocation,
         }),
       });
@@ -194,6 +206,10 @@ export default function ContactClient({ siteConfig = defaultSiteConfig }) {
               Get in Touch
             </h2>
             <form onSubmit={handleSubmit} className="space-y-4">
+              <input type="hidden" name="source_page" value={initialSourcePage} />
+              {initialDealerId ? (
+                <input type="hidden" name="dealer_id" value={initialDealerId} />
+              ) : null}
               {feedback ? (
                 <p
                   className={`rounded-lg px-3 py-2 text-sm ${
@@ -229,14 +245,27 @@ export default function ContactClient({ siteConfig = defaultSiteConfig }) {
                   required
                   placeholder="Enter your phone number"
                 />
-                <FormField label="City" name="city" placeholder="Enter your city" />
+                <FormField
+                  label="City"
+                  name="city"
+                  placeholder="Enter your city"
+                  defaultValue={initialCity}
+                />
               </div>
+              <FormField
+                label="Pincode (optional)"
+                name="pincode"
+                placeholder="6-digit pincode"
+                defaultValue={initialPincode}
+                inputMode="numeric"
+              />
               <FormField
                 label="Subject"
                 name="subject"
                 as="select"
                 required
                 placeholder="Select a subject"
+                defaultValue={initialSubject || ""}
                 options={[
                   { value: "general", label: "General Inquiry" },
                   { value: "product", label: "Product Information" },

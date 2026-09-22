@@ -9,11 +9,7 @@ import HomeTestimonials from "@/components/home/HomeTestimonials";
 import HomeInsights from "@/components/home/HomeInsights";
 import HomeCTA from "@/components/home/HomeCTA";
 
-export const metadata = {
-  title: "Home",
-  description:
-    "Better Sleep. A Brighter Tomorrow. Premium mattresses and furniture for deeper sleep and brighter days.",
-};
+export { homeMetadata as metadata } from "@/lib/seo/pages";
 
 export default function HomePage() {
   return (

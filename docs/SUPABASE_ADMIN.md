@@ -28,6 +28,7 @@ Copy `.env.example` to `.env.local` and set:
 | `SMTP_FROM`, `SMTP_FROM_NAME` | Optional; can also set in Admin → Settings |
 | `RESEND_API_KEY` | Optional — if provider is set to Resend in admin |
 | `MAIN_CONTACT_EMAIL` | Fallback notification address |
+| `DEALER_LEAD_FALLBACK_EMAIL` | Optional inbox when a matched dealer has no email in the directory |
 
 ### SMTP (Gmail example)
 
@@ -106,11 +107,12 @@ Re-run `npm run seed` any time you change static frontend data and want admin to
 
 ## 6. Contact flow
 
-When a customer submits **Contact**:
+When a customer submits **Contact** (or **Send enquiry** from Find a Dealer):
 
 1. Submission is stored in `contact_submissions`.
-2. Up to N nearest dealers (by km, using GPS if allowed) are saved and included in the email.
-3. Email goes to **Main notification email** (Settings in admin, or `MAIN_CONTACT_EMAIL`).
+2. Up to N matching dealers are saved: by GPS distance when location is shared, otherwise by city/pincode (and city mentioned in the message).
+3. **Main enquiry email** receives the full message and dealer list (Admin → Settings, or `MAIN_CONTACT_EMAIL`). Optional **Sales email** gets the same copy.
+4. When **Email nearest dealers** is enabled, each matched dealer with an email (or **Dealer lead fallback**) receives a lead notification. Add dealer emails in Admin → Dealers.
 
 ## 7. Security notes
 

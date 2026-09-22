@@ -1,7 +1,3 @@
-export const metadata = {
-  title: "Find a Dealer",
-  description:
-    "Experience Avalon near you. Find authorized dealers across Tamil Nadu and India.",
-};
+export { findDealerMetadata as metadata } from "@/lib/seo/pages";
 
 export { default } from "./FindDealerClient";

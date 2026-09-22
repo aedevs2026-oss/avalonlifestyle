@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
-  dealersWithDistanceLabels,
   getActiveDealers,
   getEmailSettings,
+  resolveDealerNotificationEmail,
+  resolveDealersForEnquiry,
 } from "@/lib/data/dealers";
 import {
   sendContactNotification,
@@ -47,6 +48,16 @@ export async function POST(request) {
   const productSlug = String(body.product_slug || "").trim();
   const userLat = body.lat != null ? Number(body.lat) : null;
   const userLng = body.lng != null ? Number(body.lng) : null;
+  const dealerIdRaw = body.dealer_id ?? body.dealerId;
+  const preferredDealerIds = [];
+  if (dealerIdRaw != null && dealerIdRaw !== "") {
+    preferredDealerIds.push(dealerIdRaw);
+  }
+  if (Array.isArray(body.dealer_ids)) {
+    for (const id of body.dealer_ids) {
+      if (id != null && id !== "") preferredDealerIds.push(id);
+    }
+  }
 
   if (!name || !email || !message) {
     return NextResponse.json({ error: "Name, email, and message are required." }, { status: 400 });
@@ -72,13 +83,16 @@ export async function POST(request) {
 
   const radiusKm = settings.dealer_search_radius_km ?? 25;
   const suggestionCount = settings.dealer_suggestions_count ?? 3;
-  const nearestDealers = dealersWithDistanceLabels(
-    dealers,
+  const nearestDealers = resolveDealersForEnquiry(dealers, {
     lat,
     lng,
-    suggestionCount,
-    lat != null && lng != null ? radiusKm : null,
-  );
+    city,
+    pincode,
+    message,
+    limit: suggestionCount,
+    radiusKm,
+    preferredDealerIds,
+  });
 
   const submission = {
     name,
@@ -130,16 +144,26 @@ export async function POST(request) {
 
   if (settings.dealer_notification_enabled) {
     for (const dealer of nearestDealers) {
-      if (!dealer.email) continue;
+      const dealerTo = resolveDealerNotificationEmail(dealer, settings);
+      if (!dealerTo) {
+        notificationLog.push({
+          channel: "dealer_email",
+          skipped: true,
+          reason: "no_dealer_email",
+          dealer: dealer.name,
+        });
+        continue;
+      }
       const dealerResult = await sendDealerLeadNotification({
-        to: dealer.email,
+        to: dealerTo,
         submission,
         distanceLabel: dealer.distanceLabel,
       });
       notificationLog.push({
         channel: "dealer_email",
-        to: dealer.email,
+        to: dealerTo,
         dealer: dealer.name,
+        usedFallback: !dealer.email,
         ...dealerResult,
       });
     }

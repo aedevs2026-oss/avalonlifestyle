@@ -2,6 +2,9 @@ import { Playfair_Display, DM_Sans } from "next/font/google";
 import "./globals.css";
 import "./mobile-tablet.css";
 import SiteChrome from "@/components/layout/SiteChrome";
+import JsonLd from "@/components/seo/JsonLd";
+import { absoluteUrl, seoDefaults } from "@/lib/seo/config";
+import { faqPageJsonLd, organizationJsonLd, webSiteJsonLd } from "@/lib/seo/jsonLd";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -16,23 +19,41 @@ const dmSans = DM_Sans({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://avalonmattress.in"),
+  metadataBase: new URL(absoluteUrl("/")),
   title: {
-    default: "Avalon Premium Mattress | Better Sleep. A Brighter Tomorrow.",
-    template: "%s | Avalon Premium Mattress",
+    default: `${seoDefaults.siteName} | ${seoDefaults.tagline}`,
+    template: `%s | ${seoDefaults.siteName}`,
   },
   description:
-    "Thoughtfully designed mattresses and furniture for deeper sleep, better health and brighter days.",
+    "Avalon Premium Mattress — pocket spring, memory foam and gel mattresses with up to 10-year warranty. Find authorized dealers across Tamil Nadu and India.",
+  keywords: seoDefaults.defaultKeywords,
+  applicationName: seoDefaults.siteName,
+  authors: [{ name: seoDefaults.siteName }],
+  creator: seoDefaults.siteName,
+  formatDetection: { telephone: true, email: true },
+  openGraph: {
+    type: "website",
+    locale: seoDefaults.locale,
+    siteName: seoDefaults.siteName,
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       data-scroll-behavior="smooth"
       className={`${playfair.variable} ${dmSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-avalon-black">
+        <JsonLd data={[organizationJsonLd(), webSiteJsonLd(), faqPageJsonLd()]} />
         <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
