@@ -1,13 +1,13 @@
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/seo/JsonLd";
 import { getProductBySlugForSite, getProductsForSite } from "@/lib/cms/products";
-import { products as staticProducts } from "@/lib/products";
+import { products as staticProducts, sofaCatalog } from "@/lib/products";
 import { breadcrumbJsonLd, productJsonLd } from "@/lib/seo/jsonLd";
 import { productMetadata } from "@/lib/seo/pages";
 import ProductDetailClient from "./ProductDetailClient";
 
 export function generateStaticParams() {
-  return staticProducts.map((product) => ({ slug: product.slug }));
+  return [...staticProducts, ...sofaCatalog].map((product) => ({ slug: product.slug }));
 }
 
 export async function generateMetadata({ params }) {
@@ -27,7 +27,7 @@ export default async function ProductPage({ params }) {
     productJsonLd(product),
     breadcrumbJsonLd([
       { name: "Home", path: "/" },
-      { name: "Mattresses", path: "/mattresses" },
+      { name: product.type === "Sofa" ? "Furniture" : "Mattresses", path: product.type === "Sofa" ? "/furniture" : "/mattresses" },
       { name: product.name, path: `/products/${slug}` },
     ]),
   ];

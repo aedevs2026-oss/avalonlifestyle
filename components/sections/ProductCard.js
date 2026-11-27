@@ -16,12 +16,15 @@ export default function ProductCard({
   variant = "default",
 }) {
   const isMattresses = variant === "mattresses";
+  const isSofa = product.type === "Sofa";
 
   return (
     <article
       className={`group overflow-hidden card-hover ${
         isMattresses
           ? "rounded-[14px] border border-avalon-border bg-[#f3f4f6]"
+          : isSofa
+          ? "rounded-[18px] border border-[#e8e1d8] bg-[#fbfaf8]"
           : "rounded-2xl border border-avalon-border bg-white"
       }`}
     >
@@ -48,12 +51,12 @@ export default function ProductCard({
             </div>
           </div>
         ) : (
-          <div className="relative aspect-[4/3] overflow-hidden bg-avalon-soft">
+          <div className={`relative aspect-[4/3] overflow-hidden ${isSofa ? "bg-[#f3efe8]" : "bg-avalon-soft"}`}>
             <Image
               src={product.image || assets.singleProduct.main}
-              alt={`${product.name} mattress`}
+              alt={`${product.name} ${isSofa ? "sofa" : "mattress"}`}
               fill
-              className="object-contain object-center p-2 transition-transform duration-500 group-hover:scale-[1.02] sm:p-4 md:p-5"
+              className={`object-contain object-center transition-transform duration-500 group-hover:scale-[1.03] ${isSofa ? "p-4 sm:p-5" : "p-2 sm:p-4 md:p-5"}`}
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
             />
             {product.badge && (
@@ -82,7 +85,7 @@ export default function ProductCard({
               {product.type}
             </p>
           ) : (
-            <p className="label-red mb-1.5">{product.type}</p>
+            <p className="label-red mb-1.5">{isSofa ? "Avalon Sofa" : product.type}</p>
           )}
           <h3
             className={`leading-tight text-avalon-black ${
@@ -102,7 +105,10 @@ export default function ProductCard({
           >
             {product.specs || product.shortSpecs}
           </p>
-          {!hidePrice && product.price && (
+          {!hidePrice && isSofa && (
+            <p className="mb-3 text-sm font-semibold text-avalon-red">Price on request</p>
+          )}
+          {!hidePrice && !isSofa && product.price && (
             <p className="mb-3 font-bold text-avalon-red">{formatPrice(product.price)}</p>
           )}
           {!isMattresses && (

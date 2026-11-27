@@ -10,13 +10,15 @@ import {
   formatPrice,
   getProductBySlug,
   mattressCollectionOrder,
+  sofaCatalog,
 } from "@/lib/products";
 import Reveal from "./Reveal";
 
 import "swiper/css";
 const featuredProducts = mattressCollectionOrder
   .map((slug) => getProductBySlug(slug))
-  .filter(Boolean);
+  .filter(Boolean)
+  .concat(sofaCatalog);
 
 function FeaturedCard({ product }) {
   return (
@@ -24,7 +26,7 @@ function FeaturedCard({ product }) {
       <div className="featured-product-card__media">
         <Image
           src={product.image || assets.singleProduct.main}
-          alt={`${product.name} mattress`}
+          alt={`${product.name} ${product.type === "Sofa" ? "sofa" : "mattress"}`}
           fill
           className="featured-product-card__img"
           sizes="(max-width: 640px) 88vw, (max-width: 1024px) 42vw, 280px"
@@ -33,11 +35,13 @@ function FeaturedCard({ product }) {
       <div className="featured-product-card__footer">
         <div className="featured-product-card__copy">
           <h3 className="featured-product-card__title">{product.name}</h3>
-          <p className="featured-product-card__tagline">{product.tagline}</p>
+          <p className="featured-product-card__tagline">
+            {product.type === "Sofa" ? product.shortSpecs : product.tagline}
+          </p>
         </div>
         <div className="featured-product-card__meta">
           <p className="featured-product-card__price">
-            From {formatPrice(product.price)}
+            {product.type === "Sofa" ? "Price on request" : `From ${formatPrice(product.price)}`}
           </p>
           <span className="featured-product-card__arrow" aria-hidden="true">
             <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
@@ -76,7 +80,7 @@ function FeaturedPagination({ swiper, slideCount }) {
     <div
       className="home-featured-slider__pagination"
       role="tablist"
-      aria-label="Featured mattresses"
+      aria-label="Featured mattresses and sofas"
     >
       {Array.from({ length: slideCount }, (_, index) => (
         <button
@@ -178,7 +182,7 @@ export default function HomeRange() {
                 text-avalon-black
               "
             >
-              Our Best Mattresses
+              Our Best Mattresses & Sofas
             </h2>
             <p
               className="
@@ -190,8 +194,8 @@ export default function HomeRange() {
                 text-gray-500
               "
             >
-              Engineered for every sleep style. Discover our most loved
-              mattresses, crafted with premium materials.
+              Explore our most-loved mattresses and thoughtfully designed sofas, crafted for
+              comfort throughout your home.
             </p>
             <Link
               href="/product-catalog"
@@ -216,7 +220,7 @@ export default function HomeRange() {
                 sm:text-[13px]
               "
             >
-              View All Mattresses
+              View All Products
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path
                   d="M3 8H13M13 8L9 4M13 8L9 12"
@@ -233,7 +237,7 @@ export default function HomeRange() {
             <div className="home-featured-slider__row">
               <NavArrow
                 direction="prev"
-                label="Previous mattress"
+                label="Previous product"
                 onClick={() => swiper?.slidePrev()}
                 className="hidden md:flex"
               />
@@ -273,7 +277,7 @@ export default function HomeRange() {
               </div>
               <NavArrow
                 direction="next"
-                label="Next mattress"
+                label="Next product"
                 onClick={() => swiper?.slideNext()}
                 className="hidden md:flex"
               />

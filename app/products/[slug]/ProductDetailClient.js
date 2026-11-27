@@ -8,7 +8,7 @@ import Button from "@/components/ui/Button";
 import { CTABanner } from "@/components/sections/PageHero";
 import { ProductGrid } from "@/components/sections/ProductCard";
 import { assets } from "@/lib/assets";
-import { getProductBySlug, products, formatPrice } from "@/lib/products";
+import { getProductBySlug, products, sofaCatalog, formatPrice } from "@/lib/products";
 import { shareProduct } from "@/lib/productShare";
 import { toggleWishlistSlug, useWishlistContains } from "@/lib/wishlist";
 
@@ -32,12 +32,16 @@ const layers = [
 ];
 
 export default function ProductDetailClient({ slug, initialProduct, catalogProducts }) {
-  const product = initialProduct ?? getProductBySlug(slug);
+  const product = initialProduct ?? getProductBySlug(slug) ?? sofaCatalog.find((item) => item.slug === slug);
+  const isSofa = product?.type === "Sofa";
   const [activeTab, setActiveTab] = useState("Overview");
   const [selectedSize, setSelectedSize] = useState(product?.sizes?.[0]?.id);
   const [activeImage, setActiveImage] = useState(0);
   const wishlisted = useWishlistContains(slug);
   const [shareNotice, setShareNotice] = useState(null);
+  const detailTabs = isSofa
+    ? ["Overview", "Features", "Specifications", "Care", "Reviews"]
+    : tabs;
 
   useEffect(() => {
     if (!shareNotice) return undefined;
@@ -72,14 +76,16 @@ export default function ProductDetailClient({ slug, initialProduct, catalogProdu
   const selectedSizeDetails =
     displaySizes.find((item) => item.id === selectedSize) || displaySizes[0];
 
-  const gallery = [
-    product.image,
-    product.layersImage,
-    assets.singleProduct.gallery1,
-    assets.singleProduct.lifestyle,
-  ].filter(Boolean);
+  const gallery = product.gallery?.length
+    ? product.gallery
+    : [
+        product.image,
+        product.layersImage,
+        assets.singleProduct.gallery1,
+        assets.singleProduct.lifestyle,
+      ].filter(Boolean);
 
-  const catalog = catalogProducts ?? products;
+  const catalog = catalogProducts ?? [...products, ...sofaCatalog];
   const related = catalog.filter((p) => p.slug !== slug).slice(0, 4);
 
   const reviews = [
@@ -95,38 +101,20 @@ export default function ProductDetailClient({ slug, initialProduct, catalogProdu
           <Breadcrumb
             items={[
               { label: "Home", href: "/" },
-              { label: "Mattresses", href: "/mattresses" },
+              product.type === "Sofa"
+                ? { label: "Furniture", href: "/furniture" }
+                : { label: "Mattresses", href: "/mattresses" },
               { label: product.name },
             ]}
           />
 
           <div className="grid lg:grid-cols-2 gap-10 mt-8">
             {/* Gallery */}
-            <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
-              <div className="hidden sm:flex flex-col gap-3">
-                {gallery.map((img, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={() => setActiveImage(i)}
-                    className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border-2 bg-white ${activeImage === i ? "border-avalon-red" : "border-avalon-border"}`}
-                    aria-label={`View image ${i + 1}`}
-                  >
-                    <Image
-                      src={img}
-                      alt=""
-                      fill
-                      className="object-contain object-center p-1"
-                      sizes="64px"
-                    />
-                  </button>
-                ))}
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="relative aspect-square overflow-hidden rounded-2xl bg-white ring-1 ring-avalon-border/60">
+            <div className="flex min-w-0 flex-col gap-3">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white ring-1 ring-avalon-border/60 sm:aspect-[2/1] lg:aspect-[2/1]">
                   <Image
                     src={gallery[activeImage]}
-                    alt={`${product.name} mattress`}
+                    alt={`${product.name} ${isSofa ? "sofa" : "mattress"}`}
                     fill
                     className="object-contain object-center p-4 sm:p-6 md:p-8"
                     priority
@@ -137,26 +125,30 @@ export default function ProductDetailClient({ slug, initialProduct, catalogProdu
                       {product.badge}
                     </span>
                   )}
-                </div>
-                <div className="mt-3 flex gap-2 overflow-x-auto pb-1 sm:hidden">
-                  {gallery.map((img, i) => (
-                    <button
-                      key={i}
-                      type="button"
-                      onClick={() => setActiveImage(i)}
-                      className={`relative h-14 w-14 shrink-0 overflow-hidden rounded-lg border-2 bg-white ${activeImage === i ? "border-avalon-red" : "border-avalon-border"}`}
-                      aria-label={`View image ${i + 1}`}
-                    >
-                      <Image
-                        src={img}
-                        alt=""
-                        fill
-                        className="object-contain object-center p-1"
-                        sizes="56px"
-                      />
-                    </button>
-                  ))}
-                </div>
+              </div>
+              <div className="flex justify-center gap-2 overflow-x-auto px-1 pb-2 sm:justify-end sm:gap-3 lg:justify-center">
+                {gallery.map((img, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => setActiveImage(i)}
+                    aria-label={`View image ${i + 1}`}
+                    aria-pressed={activeImage === i}
+                    className={`relative h-16 w-[4.5rem] shrink-0 overflow-hidden rounded-xl border-2 bg-[#f7f5f1] shadow-sm transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-avalon-red focus-visible:ring-offset-2 sm:h-20 sm:w-24 lg:h-[5.5rem] lg:w-32 ${
+                      activeImage === i
+                        ? "border-avalon-red ring-4 ring-red-50 shadow-md"
+                        : "border-[#e8e4de] hover:border-avalon-red/50 hover:shadow-md"
+                    }`}
+                  >
+                    <Image
+                      src={img}
+                      alt=""
+                      fill
+                      className="object-contain object-center p-2"
+                      sizes="(max-width: 640px) 96px, 128px"
+                    />
+                  </button>
+                ))}
               </div>
             </div>
 
@@ -217,13 +209,18 @@ export default function ProductDetailClient({ slug, initialProduct, catalogProdu
                 <span className="text-sm text-gray-600">{product.rating} ({product.reviews} reviews)</span>
               </div>
 
-              <p className="text-3xl font-bold text-avalon-red mb-1">{formatPrice(selectedSizeDetails?.price || product.price)}</p>
+              <p className="text-3xl font-bold text-avalon-red mb-1">
+                {product.type === "Sofa" || (!selectedSizeDetails?.price && !product.price)
+                  ? "Price on request"
+                  : formatPrice(selectedSizeDetails?.price || product.price)}
+              </p>
               <p className="text-xs text-gray-500 mb-6">
-                {product.thickness} · {product.warranty}
-                {product.usage ? ` · ${product.usage}` : ""}
+                {isSofa
+                  ? `${product.warranty} · ${product.usage || "Premium living room seating"}`
+                  : `${product.thickness} · ${product.warranty}${product.usage ? ` · ${product.usage}` : ""}`}
               </p>
 
-              <div className="mb-6">
+              {!isSofa && <div className="mb-6">
                 <div className="flex items-center justify-between mb-3">
                   <p className="font-semibold text-sm">Select Size</p>
                   <button type="button" className="flex items-center gap-1 text-xs text-avalon-red font-medium">
@@ -248,18 +245,36 @@ export default function ProductDetailClient({ slug, initialProduct, catalogProdu
                     </button>
                   ))}
                 </div>
-              </div>
+              </div>}
+
+              {isSofa && (
+                <div className="mb-6 rounded-2xl border border-[#e8e1d8] bg-[#fbfaf8] p-5">
+                  <p className="mb-3 font-semibold text-sm">Available Options</p>
+                  <div className="grid grid-cols-2 gap-3 text-xs text-gray-600">
+                    <div className="rounded-xl bg-white p-3 ring-1 ring-avalon-border/60">Premium upholstery</div>
+                    <div className="rounded-xl bg-white p-3 ring-1 ring-avalon-border/60">Custom layout</div>
+                    <div className="rounded-xl bg-white p-3 ring-1 ring-avalon-border/60">Living room design</div>
+                    <div className="rounded-xl bg-white p-3 ring-1 ring-avalon-border/60">Dealer consultation</div>
+                  </div>
+                </div>
+              )}
 
               <Button href="/find-a-dealer" className="w-full sm:w-auto mb-6">
-                Find a Dealer Near You
+                {isSofa ? "Visit a Furniture Showroom" : "Find a Dealer Near You"}
               </Button>
 
               <div className="flex flex-wrap gap-4 pt-4 border-t border-avalon-border">
-                {[
-                  { icon: assets.listing.tick, label: "100% Genuine Product" },
-                  { icon: assets.listing.shield, label: "10 Years Warranty" },
-                  { icon: assets.listing.support, label: "Expert Support" },
-                ].map((item) => (
+                {(isSofa
+                  ? [
+                      { icon: assets.listing.tick, label: "Premium Upholstery" },
+                      { icon: assets.listing.shield, label: "Quality Construction" },
+                      { icon: assets.listing.support, label: "Furniture Expert Support" },
+                    ]
+                  : [
+                      { icon: assets.listing.tick, label: "100% Genuine Product" },
+                      { icon: assets.listing.shield, label: "10 Years Warranty" },
+                      { icon: assets.listing.support, label: "Expert Support" },
+                    ]).map((item) => (
                   <div key={item.label} className="flex items-center gap-2 text-xs text-gray-600">
                     <Image src={item.icon} alt="" width={16} height={16} />
                     {item.label}
@@ -272,7 +287,7 @@ export default function ProductDetailClient({ slug, initialProduct, catalogProdu
       </section>
 
       {/* Feature Icons */}
-      <section className="border-y border-avalon-border bg-avalon-soft py-8">
+      {!isSofa && <section className="border-y border-avalon-border bg-avalon-soft py-8">
         <div className="container-avalon grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
           {featureIcons.map((f) => (
             <div key={f.label} className="text-center">
@@ -283,15 +298,25 @@ export default function ProductDetailClient({ slug, initialProduct, catalogProdu
             </div>
           ))}
         </div>
-      </section>
+      </section>}
 
       {/* Lifestyle Banner */}
       <section className="relative flex h-64 items-center md:h-80">
-        <Image src={assets.singleProduct.lifestyle} alt="Person sleeping peacefully" fill className="object-cover object-[center_30%]" sizes="100vw" />
+        <Image
+          src={isSofa ? (gallery[3] || gallery[0]) : assets.singleProduct.lifestyle}
+          alt={isSofa ? `${product.name} sofa in a living room` : "Person sleeping peacefully"}
+          fill
+          className={isSofa ? "object-cover object-center" : "object-cover object-[center_30%]"}
+          sizes="100vw"
+        />
         <div className="absolute inset-0 bg-black/40" />
         <div className="container-avalon relative z-10 text-white">
-          <h2 className="font-serif text-2xl md:text-3xl">A Better Sleep For a Brighter Tomorrow.</h2>
-          <p className="text-white/80 mt-2">Feel the difference with {product.name}.</p>
+          <h2 className="font-serif text-2xl md:text-3xl">
+            {isSofa ? "Make Every Living Moment Beautiful." : "A Better Sleep For a Brighter Tomorrow."}
+          </h2>
+          <p className="text-white/80 mt-2">
+            {isSofa ? `Discover the comfort and style of ${product.name}.` : `Feel the difference with ${product.name}.`}
+          </p>
         </div>
       </section>
 
@@ -300,7 +325,7 @@ export default function ProductDetailClient({ slug, initialProduct, catalogProdu
         <div className="container-avalon">
           <div className="mobile-scroll-rail -mb-px border-b border-avalon-border mb-8 lg:overflow-visible lg:m-0 lg:p-0">
             <div className="mobile-scroll-rail__track gap-1 lg:w-full lg:flex-wrap">
-            {tabs.map((tab) => (
+            {detailTabs.map((tab) => (
               <button
                 key={tab}
                 type="button"
@@ -319,7 +344,9 @@ export default function ProductDetailClient({ slug, initialProduct, catalogProdu
 
           <div className="grid lg:grid-cols-2 gap-10">
             <div>
-              <h3 className="font-serif text-2xl mb-4">Engineered for Everyday Excellence</h3>
+              <h3 className="font-serif text-2xl mb-4">
+                {isSofa ? "Crafted for Comfortable Living" : "Engineered for Everyday Excellence"}
+              </h3>
               <p className="text-gray-600 text-sm mb-6 leading-relaxed">{product.description}</p>
               <ul className="space-y-3">
                 {(product.highlights || []).map((item) => (
@@ -342,7 +369,9 @@ export default function ProductDetailClient({ slug, initialProduct, catalogProdu
                   />
                 </div>
               ) : null}
-              <h4 className="font-semibold mb-6 text-center">Mattress Layers</h4>
+              <h4 className="font-semibold mb-6 text-center">
+                {isSofa ? "Sofa Details" : "Mattress Layers"}
+              </h4>
               <div className="space-y-3">
                 {(product.layers || layers).map((layer, i) => (
                   <div
@@ -365,13 +394,25 @@ export default function ProductDetailClient({ slug, initialProduct, catalogProdu
       {/* Marketing */}
       <section className="grid lg:grid-cols-2">
         <div className="relative min-h-[350px]">
-          <Image src={assets.singleProduct.main} alt={`${product.name} in bedroom setting`} fill className="object-cover" sizes="50vw" />
+          <Image
+            src={isSofa ? (gallery[2] || gallery[0]) : assets.singleProduct.main}
+            alt={isSofa ? `${product.name} sofa in a styled room` : `${product.name} in bedroom setting`}
+            fill
+            className={isSofa ? "object-contain bg-[#f3efe8] p-8" : "object-cover"}
+            sizes="50vw"
+          />
         </div>
         <div className="bg-avalon-warm p-8 lg:p-12 flex flex-col justify-center">
           <span className="label-red">DESIGNED FOR REAL LIFE</span>
-          <h2 className="font-serif text-3xl mt-3 mb-4">More Than a Mattress. A Healthier You.</h2>
-          <p className="text-gray-600 mb-6 text-sm">Every night on {product.name} is an investment in your health, productivity, and wellbeing.</p>
-          <Button href="/find-a-dealer">Find a Dealer</Button>
+          <h2 className="font-serif text-3xl mt-3 mb-4">
+            {isSofa ? "A Beautiful Seat for Everyday Living." : "More Than a Mattress. A Healthier You."}
+          </h2>
+          <p className="text-gray-600 mb-6 text-sm">
+            {isSofa
+              ? `${product.name} brings together inviting comfort, refined upholstery and proportions made for modern homes.`
+              : `Every night on ${product.name} is an investment in your health, productivity, and wellbeing.`}
+          </p>
+          <Button href="/find-a-dealer">{isSofa ? "Visit a Showroom" : "Find a Dealer"}</Button>
         </div>
       </section>
 

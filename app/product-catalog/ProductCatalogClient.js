@@ -7,7 +7,7 @@ import Breadcrumb from "@/components/ui/Breadcrumb";
 import Button from "@/components/ui/Button";
 import { ProductGrid } from "@/components/sections/ProductCard";
 import { assets } from "@/lib/assets";
-import { products as staticProducts } from "@/lib/products";
+import { products as staticProducts, sofaCatalog } from "@/lib/products";
 
 const trustItems = [
   { icon: assets.listing.delivery, title: "Free Delivery", description: "On all orders" },
@@ -24,12 +24,13 @@ const productTypes = [
   "Gel Memory Foam",
   "Bonnell Spring",
   "Ortho Support",
+  "Sofa",
 ];
 const sizes = ["Single", "Queen", "King", "Custom"];
 const firmness = ["Soft", "Medium", "Firm", "Extra Firm"];
 
 export default function ProductCatalogClient({ products: productsProp }) {
-  const products = productsProp ?? staticProducts;
+  const products = productsProp ?? [...staticProducts, ...sofaCatalog];
   const [search, setSearch] = useState("");
   const [viewMode, setViewMode] = useState("grid");
   const [selectedType, setSelectedType] = useState("All Mattresses");
@@ -47,11 +48,15 @@ export default function ProductCatalogClient({ products: productsProp }) {
     <>
       <PageHero
         label="PRODUCT CATALOGUE"
-        title="Discover Comfort for a"
-        highlight="Brighter Tomorrow."
-        description="Browse our complete range of premium mattresses designed for every sleep style and preference."
-        image={assets.listing.hero}
-        imageAlt="Avalon mattress in a premium bedroom setting"
+        title={selectedType === "Sofa" ? "Discover Sofas for" : "Discover Comfort for a"}
+        highlight={selectedType === "Sofa" ? "Beautiful Living." : "Brighter Tomorrow."}
+        description={
+          selectedType === "Sofa"
+            ? "Explore refined Avalon sofas, sectionals and recliners designed for comfortable, stylish homes."
+            : "Browse our complete range of premium mattresses designed for every sleep style and preference."
+        }
+        image={selectedType === "Sofa" ? "/BestHomz_15_Sofas_60_Separate_WebP_Images/Product_01/04_lifestyle.webp" : assets.listing.hero}
+        imageAlt={selectedType === "Sofa" ? "Avalon sofa in a premium living room" : "Avalon mattress in a premium bedroom setting"}
         bakedDiagonal={false}
         priority
       >
@@ -79,7 +84,11 @@ export default function ProductCatalogClient({ products: productsProp }) {
                 <Image src={assets.findDealer.search} alt="" width={18} height={18} className="absolute top-1/2 left-4 -translate-y-1/2" />
                 <input
                   type="search"
-                  placeholder="Search for mattresses (e.g. pocket spring, memory foam...)"
+                  placeholder={
+                    selectedType === "Sofa"
+                      ? "Search sofas (e.g. recliner, sectional, Chesterfield...)"
+                      : "Search for mattresses (e.g. pocket spring, memory foam...)"
+                  }
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   className="w-full rounded-full border border-avalon-border bg-white py-3 pr-28 pl-11 text-sm focus:border-avalon-red focus:outline-none"
@@ -138,6 +147,7 @@ export default function ProductCatalogClient({ products: productsProp }) {
                   </div>
                 </div>
 
+                {selectedType !== "Sofa" && (
                 <div className="mb-6">
                   <p className="text-sm font-medium mb-2">Size</p>
                   <div className="space-y-2">
@@ -149,7 +159,9 @@ export default function ProductCatalogClient({ products: productsProp }) {
                     ))}
                   </div>
                 </div>
+                )}
 
+                {selectedType !== "Sofa" && (
                 <div className="mb-6">
                   <p className="text-sm font-medium mb-2">Firmness Level</p>
                   <div className="space-y-2">
@@ -161,12 +173,25 @@ export default function ProductCatalogClient({ products: productsProp }) {
                     ))}
                   </div>
                 </div>
+                )}
 
+                {selectedType === "Sofa" ? (
+                  <div className="mb-6">
+                    <p className="text-sm font-medium mb-2">Collection</p>
+                    <div className="space-y-2 text-sm text-gray-600">
+                      <p>Modern Sofas</p>
+                      <p>Sectionals</p>
+                      <p>Classic Chesterfield</p>
+                      <p>Recliners</p>
+                    </div>
+                  </div>
+                ) : (
                 <div className="mb-6">
                   <p className="text-sm font-medium mb-2">Price Range</p>
                   <input type="range" min="5000" max="40000" className="w-full accent-avalon-red" aria-label="Price range" />
                   <p className="text-xs text-gray-500 mt-1">₹ 5,000 – ₹ 40,000</p>
                 </div>
+                )}
 
                 <Button size="sm" className="w-full" showArrow={false}>Apply Filters</Button>
 
@@ -190,11 +215,21 @@ export default function ProductCatalogClient({ products: productsProp }) {
               <article className="mt-6 overflow-hidden rounded-2xl border border-avalon-border bg-white p-6">
                 <div className="flex flex-col items-start gap-6 md:flex-row md:items-center">
                   <div className="relative h-32 w-full max-w-[180px] shrink-0 overflow-hidden rounded-xl bg-avalon-soft">
-                    <Image src={assets.products.belle} alt="Custom comfort mattress" fill className="object-contain p-3" sizes="180px" />
+                    <Image
+                      src={selectedType === "Sofa" ? "/BestHomz_15_Sofas_60_Separate_WebP_Images/Product_10/01_front.webp" : assets.products.belle}
+                      alt={selectedType === "Sofa" ? "Custom Avalon sofa" : "Custom comfort mattress"}
+                      fill
+                      className="object-contain p-3"
+                      sizes="180px"
+                    />
                   </div>
                   <div className="flex-1">
-                    <h3 className="font-serif text-2xl">Custom Comfort</h3>
-                    <p className="mt-1 text-sm text-gray-600">Tailor-made for your space and comfort needs.</p>
+                    <h3 className="font-serif text-2xl">{selectedType === "Sofa" ? "A Sofa Made for Your Space" : "Custom Comfort"}</h3>
+                    <p className="mt-1 text-sm text-gray-600">
+                      {selectedType === "Sofa"
+                        ? "Explore configurations, upholstery options and layouts tailored to your living room."
+                        : "Tailor-made for your space and comfort needs."}
+                    </p>
                   </div>
                   <div className="flex gap-3">
                     <Button href="/contact" size="sm">Get a Quote</Button>
@@ -209,12 +244,22 @@ export default function ProductCatalogClient({ products: productsProp }) {
 
       <section className="grid lg:grid-cols-2">
         <div className="relative min-h-[280px]">
-          <Image src={assets.tryBeforeYouBuy.bedroom} alt="Bedroom with Avalon bed" fill className="object-cover" sizes="50vw" />
+          <Image
+            src={selectedType === "Sofa" ? "/BestHomz_15_Sofas_60_Separate_WebP_Images/Product_08/04_lifestyle.webp" : assets.tryBeforeYouBuy.bedroom}
+            alt={selectedType === "Sofa" ? "Avalon sofa in a stylish living room" : "Bedroom with Avalon bed"}
+            fill
+            className="object-cover"
+            sizes="50vw"
+          />
         </div>
         <div className="flex flex-col justify-center bg-white p-8 lg:p-14">
           <p className="label-red mb-2">Can&apos;t Find the Right Fit?</p>
           <h2 className="font-serif text-3xl text-avalon-black">We&apos;ll Help You Find It.</h2>
-          <p className="mt-3 mb-6 max-w-md text-sm text-gray-600">Our sleep experts are here to guide you to the perfect mattress for your needs.</p>
+          <p className="mt-3 mb-6 max-w-md text-sm text-gray-600">
+            {selectedType === "Sofa"
+              ? "Our furniture experts can help you choose the ideal sofa style, size and configuration."
+              : "Our sleep experts are here to guide you to the perfect mattress for your needs."}
+          </p>
           <Button href="/contact" className="self-start">Talk to an Expert</Button>
         </div>
       </section>

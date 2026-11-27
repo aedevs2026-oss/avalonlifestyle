@@ -8,8 +8,10 @@ import Button from "@/components/ui/Button";
 import FurnitureCategoryIcon from "@/components/furniture/FurnitureCategoryIcon";
 import { furnitureImages } from "@/lib/furnitureImages";
 import { assets } from "@/lib/assets";
+import { sofaCatalog } from "@/lib/products";
 
 const categoryNav = [
+  "Mattresses",
   "Sofas",
   "Couches",
   "Chairs",
@@ -21,6 +23,13 @@ const categoryNav = [
 ];
 
 const featured = [
+  {
+    name: "Mattresses",
+    tagline: "Comfort for better sleep",
+    image: assets.products.prince,
+    href: "/mattresses",
+    productShot: true,
+  },
   {
     name: "Sofas",
     tagline: "Comfort meets elegance",
@@ -236,13 +245,41 @@ export default function FurnitureClient() {
           <div className="mobile-scroll-rail__track gap-2 sm:gap-2.5 lg:flex lg:w-full lg:flex-wrap lg:justify-center" role="tablist" aria-label="Furniture categories">
             {categoryNav.map((name) => {
               const active = activeCategory === name;
+              if (name === "Mattresses") {
+                return (
+                  <Link
+                    key={name}
+                    href="/mattresses"
+                    role="tab"
+                    aria-selected={active}
+                    className={`flex min-w-[88px] flex-col items-center gap-2.5 rounded-xl border bg-white px-3 py-4 transition-all sm:min-w-[104px] ${
+                      active
+                        ? "border-avalon-red text-avalon-red shadow-[0_8px_24px_-8px_rgba(210,35,42,0.25)]"
+                        : "border-avalon-border/70 text-gray-500 hover:border-gray-300 hover:text-gray-700"
+                    }`}
+                  >
+                    <FurnitureCategoryIcon
+                      name={name}
+                      className={`h-6 w-8 sm:h-7 sm:w-9 ${active ? "text-avalon-red" : "text-gray-500"}`}
+                    />
+                    <span className={`text-[10px] font-semibold sm:text-[11px] ${active ? "text-avalon-red" : ""}`}>
+                      {name}
+                    </span>
+                  </Link>
+                );
+              }
               return (
                 <button
                   key={name}
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  onClick={() => setActiveCategory(name)}
+                  onClick={() => {
+                    setActiveCategory(name);
+                    if (name === "Sofas") {
+                      document.getElementById("sofa-collection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }
+                  }}
                   className={`flex min-w-[88px] flex-col items-center gap-2.5 rounded-xl border bg-white px-3 py-4 transition-all sm:min-w-[104px] ${
                     active
                       ? "border-avalon-red text-avalon-red shadow-[0_8px_24px_-8px_rgba(210,35,42,0.25)]"
@@ -260,6 +297,62 @@ export default function FurnitureClient() {
               );
             })}
           </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sofa collection */}
+      <section id="sofa-collection" className="scroll-mt-24 bg-[#F5F1EA] py-14 md:py-20">
+        <div className="container-avalon">
+          <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-avalon-red">
+                Avalon Living
+              </span>
+              <h2 className="mt-2 font-serif text-[1.85rem] leading-tight text-avalon-black sm:text-[2.25rem]">
+                Sofas Designed for <span className="text-avalon-red">Every Moment</span>
+              </h2>
+            </div>
+            <Link
+              href="/product-catalog"
+              className="inline-flex items-center gap-2 self-start text-[13px] font-semibold text-avalon-red hover:underline md:self-auto"
+            >
+              View the Sofa Collection
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </Link>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {sofaCatalog.slice(0, 8).map((sofa) => (
+              <Link
+                key={sofa.slug}
+                href={`/products/${sofa.slug}`}
+                className="group overflow-hidden rounded-[18px] border border-[#e7dfd2] bg-white shadow-[0_18px_40px_-24px_rgba(67,53,37,0.32)]"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#f7f4ef]">
+                  <Image
+                    src={sofa.image}
+                    alt={`${sofa.name} sofa`}
+                    fill
+                    className="object-contain p-4 transition duration-500 group-hover:scale-[1.04]"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  />
+                  {sofa.badge && (
+                    <span className="absolute left-3 top-3 rounded-full bg-avalon-red px-3 py-1 text-[9px] font-bold uppercase tracking-wide text-white">
+                      {sofa.badge}
+                    </span>
+                  )}
+                </div>
+                <div className="p-4">
+                  <p className="mb-1 text-[9px] font-bold uppercase tracking-[0.16em] text-avalon-red">
+                    Premium Sofa
+                  </p>
+                  <h3 className="font-serif text-xl text-avalon-black">{sofa.name}</h3>
+                  <p className="mt-1 text-xs text-gray-500">Price on request</p>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -299,7 +392,7 @@ export default function FurnitureClient() {
               </Link>
             </div>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-5">
             {featured.map((item) => (
               <Link
                 key={item.name}
