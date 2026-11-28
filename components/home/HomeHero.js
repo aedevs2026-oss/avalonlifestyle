@@ -7,10 +7,10 @@ import { furnitureImages } from "@/lib/furnitureImages";
 
 const slides = [
   {
-    eyebrow: "Avalon Sofa & Mattress Collection",
-    title: "Comfort for every",
-    highlight: "corner of home.",
-    description: "Discover beautifully designed sofas and restful mattresses, made to bring everyday comfort and a little more ease to your home.",
+    eyebrow: "Sofas & Mattresses at Avalon",
+    title: "Sofas to gather.",
+    highlight: "Mattresses to unwind.",
+    description: "Explore Avalon’s sofa collection for beautiful, welcoming living spaces and our mattress collection for deeply restful nights — thoughtful comfort for every part of your home.",
     image: furnitureImages.hero,
     alt: "A calm, premium Avalon bedroom and living space",
     primary: "Explore Sofas",
