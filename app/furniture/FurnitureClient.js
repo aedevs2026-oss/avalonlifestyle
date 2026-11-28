@@ -302,55 +302,85 @@ export default function FurnitureClient() {
       </section>
 
       {/* Sofa collection */}
-      <section id="sofa-collection" className="scroll-mt-24 bg-[#F5F1EA] py-14 md:py-20">
+      <section id="sofa-collection" className="scroll-mt-24 bg-[#f3eee6] py-16 sm:py-20 lg:py-24">
         <div className="container-avalon">
-          <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div>
-              <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-avalon-red">
-                Avalon Living
+          <div className="mb-9 flex flex-col gap-5 border-b border-[#d9cfc1] pb-7 md:mb-12 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#9a7150]">
+                The Avalon Sofa Edit · 2026
               </span>
-              <h2 className="mt-2 font-serif text-[1.85rem] leading-tight text-avalon-black sm:text-[2.25rem]">
-                Sofas Designed for <span className="text-avalon-red">Every Moment</span>
+              <h2 className="mt-3 font-serif text-[2.35rem] leading-[1.05] tracking-[-0.035em] text-[#29241f] sm:text-5xl lg:text-[3.5rem]">
+                Made for the art of <span className="italic text-[#9a7150]">unwinding.</span>
               </h2>
+              <p className="mt-4 max-w-xl text-[13px] leading-7 text-[#756b60] sm:text-sm">
+                Discover considered silhouettes, inviting textures and generous comfort.
+                Find the piece that makes your living space feel unmistakably yours.
+              </p>
             </div>
             <Link
               href="/product-catalog"
-              className="inline-flex items-center gap-2 self-start text-[13px] font-semibold text-avalon-red hover:underline md:self-auto"
+              className="inline-flex w-fit items-center gap-3 border-b border-[#8f6849] pb-2 text-[11px] font-bold uppercase tracking-[0.15em] text-[#5c4634] transition hover:gap-5"
             >
-              View the Sofa Collection
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              Explore full collection
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </Link>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {sofaCatalog.slice(0, 8).map((sofa) => (
+
+          <div className="mb-7 flex items-center justify-between gap-4">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#86796b]">
+              A considered collection <span className="ml-2 text-[#b29b82]">/ 15 designs</span>
+            </p>
+            <span className="hidden text-[10px] uppercase tracking-[0.15em] text-[#86796b] sm:inline">
+              Select a design to discover more
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-3 xl:grid-cols-4">
+            {sofaCatalog.map((sofa, index) => (
               <Link
                 key={sofa.slug}
                 href={`/products/${sofa.slug}`}
-                className="group overflow-hidden rounded-[18px] border border-[#e7dfd2] bg-white shadow-[0_18px_40px_-24px_rgba(67,53,37,0.32)]"
+                className="group min-w-0"
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#f7f4ef]">
-                  <Image
-                    src={sofa.image}
-                    alt={`${sofa.name} sofa`}
-                    fill
-                    className="object-contain p-4 transition duration-500 group-hover:scale-[1.04]"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  />
-                  {sofa.badge && (
-                    <span className="absolute left-3 top-3 rounded-full bg-avalon-red px-3 py-1 text-[9px] font-bold uppercase tracking-wide text-white">
-                      {sofa.badge}
+                <div className="relative overflow-hidden bg-[#e9e1d6]">
+                  <div className="relative aspect-[0.98/1] sm:aspect-[1.08/1]">
+                    <Image
+                      src={sofa.image}
+                      alt={`${sofa.name} sofa`}
+                      fill
+                      className="object-contain p-3 transition-transform duration-700 ease-out group-hover:scale-[1.045] sm:p-5"
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                    />
+                    {sofa.badge && (
+                      <span className="absolute left-2.5 top-2.5 bg-[#786047] px-2.5 py-1 text-[8px] font-bold uppercase tracking-[0.16em] text-white sm:left-3 sm:top-3 sm:text-[9px]">
+                        {sofa.badge}
+                      </span>
+                    )}
+                    <span className="absolute bottom-2.5 right-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-[#f8f5ef] text-[#4d4033] shadow-sm transition duration-300 group-hover:bg-[#514537] group-hover:text-white sm:bottom-3 sm:right-3 sm:h-10 sm:w-10">
+                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
                     </span>
-                  )}
+                  </div>
                 </div>
-                <div className="p-4">
-                  <p className="mb-1 text-[9px] font-bold uppercase tracking-[0.16em] text-avalon-red">
-                    Premium Sofa
-                  </p>
-                  <h3 className="font-serif text-xl text-avalon-black">{sofa.name}</h3>
-                  <p className="mt-1 text-xs text-gray-500">Price on request</p>
+                <div className="flex items-start justify-between gap-2 border-b border-[#d9cfc1] pb-3 pt-3.5 sm:pt-4">
+                  <div className="min-w-0">
+                    <p className="mb-1 text-[8px] font-semibold uppercase tracking-[0.18em] text-[#a18465] sm:text-[9px]">
+                      Sofa collection · {String(index + 1).padStart(2, "0")}
+                    </p>
+                    <h3 className="truncate font-serif text-[16px] text-[#29241f] transition-colors group-hover:text-[#8f6849] sm:text-xl">
+                      {sofa.name}
+                    </h3>
+                    <p className="mt-1 line-clamp-2 text-[10px] leading-5 text-[#82776b] sm:text-[11px]">
+                      {sofa.description}
+                    </p>
+                  </div>
                 </div>
+                <p className="pt-2 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#6f5a45] sm:text-[10px]">
+                  Enquire for details <span aria-hidden="true">↗</span>
+                </p>
               </Link>
             ))}
           </div>
