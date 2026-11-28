@@ -8,8 +8,8 @@
   --avalon-soft: #f7f7f6;
   --avalon-white: #ffffff;
   /** Warm panel tone — matches bedroom walls in hero plates */
-  --hero-merge: #f8f6f3;
-  --hero-merge-rgb: 248, 246, 243;
+  --hero-merge: #f8f5f0;
+  --hero-merge-rgb: 248, 245, 240;
   --avalon-border: #e4e5e8;
   --background: var(--avalon-white);
   --foreground: var(--avalon-black);
@@ -406,3 +406,39 @@ a:focus-visible {
 }
 
 /* Ask Avalon — see components/chat/ask-avalon.css */
+
+
+/* Premium Avalon banner details */
+.home-hero-premium {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(206, 177, 143, 0.14), transparent 34%),
+    var(--hero-merge);
+}
+
+.home-hero-premium__headline-accent {
+  color: #9c744c;
+  text-wrap: balance;
+}
+
+.home-hero-premium__eyebrow {
+  box-shadow: 0 5px 20px rgba(77, 57, 36, 0.035);
+}
+
+.home-hero-premium__image-badge {
+  animation: heroBadgeFloat 6s ease-in-out infinite;
+}
+
+@keyframes heroBadgeFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-premium__image-badge {
+    animation: none;
+  }
+}
