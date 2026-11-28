@@ -116,7 +116,7 @@ export default function ProductDetailClient({ slug, initialProduct, catalogProdu
                     src={gallery[activeImage]}
                     alt={`${product.name} ${isSofa ? "sofa" : "mattress"}`}
                     fill
-                    className="object-contain object-center p-4 sm:p-6 md:p-8"
+                    className={`${activeImage === 3 ? "object-cover object-center" : "object-contain object-center p-4 sm:p-6 md:p-8"}`}
                     priority
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 45vw"
                   />
@@ -144,7 +144,7 @@ export default function ProductDetailClient({ slug, initialProduct, catalogProdu
                       src={img}
                       alt=""
                       fill
-                      className="object-contain object-center p-2"
+                      className={`${i === 3 ? "object-cover object-center" : "object-contain object-center p-2"}`}
                       sizes="(max-width: 640px) 96px, 128px"
                     />
                   </button>
