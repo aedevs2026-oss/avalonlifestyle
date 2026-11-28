@@ -15,10 +15,10 @@ import {
 import Reveal from "./Reveal";
 
 import "swiper/css";
-const featuredProducts = mattressCollectionOrder
+const featuredMattresses = mattressCollectionOrder
   .map((slug) => getProductBySlug(slug))
-  .filter(Boolean)
-  .concat(sofaCatalog);
+  .filter(Boolean);
+const featuredProducts = sofaCatalog.concat(featuredMattresses);
 
 function FeaturedCard({ product }) {
   return (
@@ -80,7 +80,7 @@ function FeaturedPagination({ swiper, slideCount }) {
     <div
       className="home-featured-slider__pagination"
       role="tablist"
-      aria-label="Featured mattresses and sofas"
+      aria-label="Featured sofas and mattresses"
     >
       {Array.from({ length: slideCount }, (_, index) => (
         <button
@@ -182,7 +182,7 @@ export default function HomeRange() {
                 text-avalon-black
               "
             >
-              Our Best Mattresses & Sofas
+              Sofas for the way you live
             </h2>
             <p
               className="
@@ -198,7 +198,7 @@ export default function HomeRange() {
               comfort throughout your home.
             </p>
             <Link
-              href="/product-catalog"
+              href="/furniture"
               className="
                 mt-5
                 inline-flex
@@ -220,7 +220,7 @@ export default function HomeRange() {
                 sm:text-[13px]
               "
             >
-              View All Products
+              Explore Sofa Collection
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path
                   d="M3 8H13M13 8L9 4M13 8L9 12"
