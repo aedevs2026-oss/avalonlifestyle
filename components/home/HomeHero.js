@@ -34,21 +34,21 @@ export default function HomeHero() {
           <div className="max-w-xl lg:w-[42%]">
             <Reveal delay={0} duration={650} threshold={0.05}>
               <span className="mb-4 block text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-400">
-                Furniture, thoughtfully designed
+                NEW SOFA ARRIVALS
               </span>
             </Reveal>
             <Reveal delay={100} duration={750} threshold={0.05}>
               <h1 className="mb-5 max-w-lg font-serif text-[2.35rem] leading-[1.1] text-avalon-black sm:text-5xl lg:text-[3.5rem]">
                 Comfort that{" "}
                 <span className="text-avalon-red sm:inline block">
-                  feels like home.
+                  favourite sofa.
                 </span>
               </h1>
             </Reveal>
             <Reveal delay={200} duration={700} threshold={0.05}>
               <p className="mb-8 max-w-md text-[15px] leading-relaxed text-gray-600 md:text-base">
-                Discover thoughtfully crafted sofas and furniture made to bring
-                warmth, character and everyday comfort to your living spaces.
+                Introducing the latest sofa collection at Avalon — thoughtfully crafted for
+                relaxed living, beautiful spaces and everyday comfort.
               </p>
             </Reveal>
             <Reveal delay={300} duration={700} threshold={0.05}>
@@ -57,7 +57,7 @@ export default function HomeHero() {
                   href="/furniture"
                   className="group inline-flex items-center gap-2 rounded-full bg-avalon-red px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#c9181f] hover:shadow-lg"
                 >
-                  Explore Sofas
+                  Discover New Sofas
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
                     <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
