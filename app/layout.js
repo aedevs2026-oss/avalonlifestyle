@@ -21,8 +21,11 @@ const dmSans = DM_Sans({
 export const metadata = {
   metadataBase: new URL(absoluteUrl("/")),
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
-    shortcut: "/favicon.svg",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon.ico",
   },
   alternates: { canonical: absoluteUrl("/") },
   title: {
