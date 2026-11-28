@@ -90,14 +90,14 @@ export default function HomeHero() {
       <div className="hero-left-wedge hero-left-wedge--home hidden lg:block" aria-hidden="true" />
 
       <div className="hero-section__mobile-tablet-stack relative z-10 max-lg:flex max-lg:flex-col lg:contents">
-        <div className="hero-section__mobile-media relative z-0 h-[min(68vw,24rem)] w-full sm:h-[420px] lg:hidden max-md:order-1 md:max-lg:order-2">
+        <div className="hero-section__mobile-media relative z-0 mx-4 mr-5 h-[min(64vw,22rem)] w-auto overflow-hidden rounded-2xl border border-[#e9dfd3] bg-[#f8f5f0] shadow-[0_12px_32px_rgba(54,39,25,0.08)] sm:mx-6 sm:mr-7 sm:h-[380px] lg:hidden max-md:order-1 md:max-lg:order-2">
           <Image
             key={slide.image + "-mobile"}
             src={slide.image}
             alt={slide.alt}
             fill
             priority={active === 0}
-            className="object-cover object-[62%_center]"
+            className="object-cover object-[60%_center]"
             sizes="100vw"
           />
           <div className="absolute bottom-4 right-4 flex items-center gap-2 rounded-xl border border-white/70 bg-white/88 px-3 py-2 shadow-md backdrop-blur-md">
