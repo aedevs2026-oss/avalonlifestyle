@@ -20,12 +20,17 @@ const dmSans = DM_Sans({
 
 export const metadata = {
   metadataBase: new URL(absoluteUrl("/")),
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    shortcut: "/favicon.svg",
+  },
+  alternates: { canonical: absoluteUrl("/") },
   title: {
     default: `${seoDefaults.siteName} | ${seoDefaults.tagline}`,
     template: `%s | ${seoDefaults.siteName}`,
   },
   description:
-    "Avalon Premium Mattress — pocket spring, memory foam and gel mattresses with up to 10-year warranty. Find authorized dealers across Tamil Nadu and India.",
+    "Avalon Lifestyle brings premium mattresses, sofas and furniture together for better living. Explore pocket spring, memory foam and gel mattresses, discover sofa collections, and find authorized dealers in Chennai, Tamil Nadu and across India.",
   keywords: seoDefaults.defaultKeywords,
   applicationName: seoDefaults.siteName,
   authors: [{ name: seoDefaults.siteName }],
