@@ -111,14 +111,6 @@ export default function PageHero({
           <div
             className={`flex min-h-[auto] flex-col justify-center py-10 md:py-14 lg:min-h-[560px] ${textColumnClassName} lg:py-16 lg:pr-8`}
           >
-            {label && (
-              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#e6d8c7] bg-white/70 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9c744c]">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M12 2.75L14.5 9.5L21.25 12L14.5 14.5L12 21.25L9.5 14.5L2.75 12L9.5 9.5L12 2.75Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
-                </svg>
-                {label}
-              </span>
-            )}
             <h1 className="mb-5 max-w-[12ch] font-serif text-[2.2rem] leading-[1.08] tracking-[-0.025em] text-[#29241f] sm:text-4xl md:text-5xl lg:text-[3.45rem]">
               {title}
               {highlight && (
