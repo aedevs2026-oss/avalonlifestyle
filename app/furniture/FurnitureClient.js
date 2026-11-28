@@ -10,17 +10,7 @@ import { furnitureImages } from "@/lib/furnitureImages";
 import { assets } from "@/lib/assets";
 import { sofaCatalog } from "@/lib/products";
 
-const categoryNav = [
-  "Mattresses",
-  "Sofas",
-  "Couches",
-  "Chairs",
-  "Beds",
-  "Tables",
-  "Storage",
-  "Divan",
-  "Outdoor",
-];
+const categoryNav = ["Mattresses", "Sofas"];
 
 const featured = [
   {
@@ -177,8 +167,14 @@ const uspItems = [
 
 export default function FurnitureClient() {
   const [activeCategory, setActiveCategory] = useState("Sofas");
+  const [sofaSearch, setSofaSearch] = useState("");
   const [lifestyleIndex, setLifestyleIndex] = useState(0);
   const [testimonialIndex, setTestimonialIndex] = useState(0);
+
+  const visibleSofas = sofaCatalog.filter((sofa) =>
+    sofa.name.toLowerCase().includes(sofaSearch.trim().toLowerCase()) ||
+    sofa.description.toLowerCase().includes(sofaSearch.trim().toLowerCase())
+  );
 
   const visibleTestimonials = [
     testimonials[testimonialIndex % testimonials.length],
@@ -190,20 +186,18 @@ export default function FurnitureClient() {
     <>
       <PageHero
         label="FURNITURE COLLECTION"
-        title="Design Spaces You'll"
-        highlight="Love"
-        titleSuffix=" to Live In"
-        description="Thoughtfully crafted furniture that brings comfort, style and harmony to every corner of your home."
+        title="A softer way to"
+        highlight="live beautifully."
+        description="Furniture with considered details, welcoming comfort and timeless character — made to bring your favourite spaces to life."
         image={furnitureImages.hero}
         imageAlt="Luxury living room with premium Avalon-style furniture"
         bakedDiagonal={false}
         imagePosition="object-[62%_center]"
-        imageTagline="A Better You Everyday"
-        carouselDots={{ total: 2, active: 0 }}
+        imageTagline="Comfort, considered."
         priority
       >
         <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-          <Button href="/product-catalog">Explore Collection</Button>
+          <Button onClick={() => document.getElementById("sofa-collection")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Discover Sofas</Button>
           <Link
             href="/find-a-dealer"
             className="inline-flex items-center gap-2 rounded-full border border-avalon-black bg-transparent px-6 py-3 text-sm font-semibold text-avalon-black transition hover:border-avalon-red hover:text-avalon-red"
@@ -238,66 +232,19 @@ export default function FurnitureClient() {
         </div>
       </PageHero>
 
-      {/* Category icon bar */}
-      <section className="border-b border-avalon-border/60 bg-[#FAF9F6]">
-        <div className="container-avalon py-4 md:py-5">
-          <div className="mobile-scroll-rail lg:overflow-visible lg:p-0 lg:m-0">
-          <div className="mobile-scroll-rail__track gap-2 sm:gap-2.5 lg:flex lg:w-full lg:flex-wrap lg:justify-center" role="tablist" aria-label="Furniture categories">
-            {categoryNav.map((name) => {
-              const active = activeCategory === name;
-              if (name === "Mattresses") {
-                return (
-                  <Link
-                    key={name}
-                    href="/mattresses"
-                    role="tab"
-                    aria-selected={active}
-                    className={`flex min-w-[88px] flex-col items-center gap-2.5 rounded-xl border bg-white px-3 py-4 transition-all sm:min-w-[104px] ${
-                      active
-                        ? "border-avalon-red text-avalon-red shadow-[0_8px_24px_-8px_rgba(210,35,42,0.25)]"
-                        : "border-avalon-border/70 text-gray-500 hover:border-gray-300 hover:text-gray-700"
-                    }`}
-                  >
-                    <FurnitureCategoryIcon
-                      name={name}
-                      className={`h-6 w-8 sm:h-7 sm:w-9 ${active ? "text-avalon-red" : "text-gray-500"}`}
-                    />
-                    <span className={`text-[10px] font-semibold sm:text-[11px] ${active ? "text-avalon-red" : ""}`}>
-                      {name}
-                    </span>
-                  </Link>
-                );
-              }
-              return (
-                <button
-                  key={name}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => {
-                    setActiveCategory(name);
-                    if (name === "Sofas") {
-                      document.getElementById("sofa-collection")?.scrollIntoView({ behavior: "smooth", block: "start" });
-                    }
-                  }}
-                  className={`flex min-w-[88px] flex-col items-center gap-2.5 rounded-xl border bg-white px-3 py-4 transition-all sm:min-w-[104px] ${
-                    active
-                      ? "border-avalon-red text-avalon-red shadow-[0_8px_24px_-8px_rgba(210,35,42,0.25)]"
-                      : "border-avalon-border/70 text-gray-500 hover:border-gray-300 hover:text-gray-700"
-                  }`}
-                >
-                  <FurnitureCategoryIcon
-                    name={name}
-                    className={`h-6 w-8 sm:h-7 sm:w-9 ${active ? "text-avalon-red" : "text-gray-500"}`}
-                  />
-                  <span className={`text-[10px] font-semibold sm:text-[11px] ${active ? "text-avalon-red" : ""}`}>
-                    {name}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-          </div>
+      {/* Category navigation */}
+      <section className="border-b border-[#e5d9ca] bg-[#fbf8f3]">
+        <div className="container-avalon flex items-center justify-center gap-3 py-4 sm:gap-5 sm:py-5">
+          <Link href="/mattresses" className="group flex min-w-0 items-center gap-2.5 rounded-full border border-[#ded2c3] bg-white px-4 py-2.5 text-[11px] font-semibold text-[#665342] transition hover:border-[#9a7150] sm:px-6 sm:py-3 sm:text-xs">
+            <FurnitureCategoryIcon name="Mattresses" className="h-5 w-7 text-[#9a7150]" />
+            Mattresses
+            <span aria-hidden="true" className="text-[#9a7150]">↗</span>
+          </Link>
+          <button type="button" onClick={() => { setActiveCategory("Sofas"); document.getElementById("sofa-collection")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} aria-pressed={activeCategory === "Sofas"} className="flex min-w-0 items-center gap-2.5 rounded-full border border-[#9a7150] bg-[#6b5743] px-4 py-2.5 text-[11px] font-semibold text-white shadow-sm transition hover:bg-[#514537] sm:px-6 sm:py-3 sm:text-xs">
+            <FurnitureCategoryIcon name="Sofas" className="h-5 w-7 text-white" />
+            Sofa Collection
+            <span aria-hidden="true">↓</span>
+          </button>
         </div>
       </section>
 
@@ -328,17 +275,19 @@ export default function FurnitureClient() {
             </Link>
           </div>
 
-          <div className="mb-7 flex items-center justify-between gap-4">
+          <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#86796b]">
-              A considered collection <span className="ml-2 text-[#b29b82]">/ 15 designs</span>
+              {visibleSofas.length} {visibleSofas.length === 1 ? "design" : "designs"} available <span className="ml-2 text-[#b29b82]">/ 15 total</span>
             </p>
-            <span className="hidden text-[10px] uppercase tracking-[0.15em] text-[#86796b] sm:inline">
-              Select a design to discover more
-            </span>
+            <label className="relative block w-full sm:max-w-[280px]">
+              <span className="sr-only">Search sofa designs</span>
+              <input type="search" value={sofaSearch} onChange={(event) => setSofaSearch(event.target.value)} placeholder="Search sofa styles..." className="w-full rounded-full border border-[#d9cfc1] bg-[#fbf8f3] px-4 py-3 pr-10 text-xs text-[#4d4033] outline-none transition placeholder:text-[#a69a8b] focus:border-[#9a7150]" />
+              {sofaSearch && <button type="button" onClick={() => setSofaSearch("")} aria-label="Clear sofa search" className="absolute right-3 top-1/2 -translate-y-1/2 text-lg leading-none text-[#8c7966] hover:text-[#4d4033]">×</button>}
+            </label>
           </div>
 
           <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-3 xl:grid-cols-4">
-            {sofaCatalog.map((sofa, index) => (
+            {visibleSofas.map((sofa, index) => (
               <Link
                 key={sofa.slug}
                 href={`/products/${sofa.slug}`}
@@ -385,6 +334,13 @@ export default function FurnitureClient() {
             ))}
           </div>
         </div>
+        {visibleSofas.length === 0 && (
+          <div className="mt-8 border border-dashed border-[#d9cfc1] bg-[#fbf8f3] px-6 py-12 text-center">
+            <p className="font-serif text-2xl text-[#514537]">No matching sofa found</p>
+            <p className="mt-2 text-sm text-[#82776b]">Try a different name or search term.</p>
+            <button type="button" onClick={() => setSofaSearch("")} className="mt-5 border-b border-[#9a7150] pb-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#6f5a45]">Clear search</button>
+          </div>
+        )}
       </section>
 
       {/* Featured collection */}
