@@ -194,8 +194,8 @@ export default function HomeRange() {
                 text-gray-500
               "
             >
-              Explore our most-loved mattresses and thoughtfully designed sofas, crafted for
-              comfort throughout your home.
+              Discover new sofa silhouettes, inviting textures and thoughtful details made for
+              relaxed moments throughout your home.
             </p>
             <Link
               href="/furniture"
