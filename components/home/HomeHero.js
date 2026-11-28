@@ -105,9 +105,6 @@ export default function HomeHero() {
 
         <div className="hero-section__copy container-avalon relative z-10 flex min-h-0 items-center py-10 max-md:order-2 sm:py-14 md:max-lg:order-1 lg:min-h-[680px] lg:py-20">
           <div className="max-w-xl lg:w-[45%]">
-            <span className="home-hero-premium__eyebrow mb-6 inline-flex items-center gap-2 rounded-full border border-[#e6d8c7] bg-white/65 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9c744c]">
-              <SparkleIcon className="h-4 w-4" /> {slide.eyebrow}
-            </span>
             <h1 className="mb-6 max-w-lg font-serif text-[2.75rem] leading-[1.06] tracking-[-0.035em] text-[#24211d] sm:text-6xl lg:text-[4.35rem]">
               {slide.title}
               <span className="home-hero-premium__headline-accent block">{slide.highlight}</span>
