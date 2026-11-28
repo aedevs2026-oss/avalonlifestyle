@@ -18,7 +18,7 @@ import "swiper/css";
 const featuredMattresses = mattressCollectionOrder
   .map((slug) => getProductBySlug(slug))
   .filter(Boolean);
-const featuredProducts = sofaCatalog.concat(featuredMattresses);
+const featuredCollections = { sofas: sofaCatalog, mattresses: featuredMattresses };
 
 function FeaturedCard({ product }) {
   return (
@@ -151,6 +151,9 @@ function NavArrow({ direction, onClick, label, className = "" }) {
 
 export default function HomeRange() {
   const [swiper, setSwiper] = useState(null);
+  const [activeCollection, setActiveCollection] = useState("sofas");
+  const featuredProducts = featuredCollections[activeCollection];
+  const isMattresses = activeCollection === "mattresses";
 
   return (
     <section className="bg-[var(--hero-merge)] py-10 sm:py-12 md:py-16">
@@ -170,6 +173,10 @@ export default function HomeRange() {
             >
               Featured Collection
             </span>
+            <div className="mt-3 inline-flex rounded-full border border-[#e8ded2] bg-white/80 p-1" role="tablist" aria-label="Featured product category">
+              <button type="button" role="tab" aria-selected={!isMattresses} onClick={() => { setActiveCollection("sofas"); setSwiper(null); }} className={isMattresses ? "rounded-full px-4 py-2 text-[11px] font-semibold text-gray-600 hover:text-avalon-black" : "rounded-full bg-avalon-red px-4 py-2 text-[11px] font-semibold text-white shadow-sm"}>Sofas</button>
+              <button type="button" role="tab" aria-selected={isMattresses} onClick={() => { setActiveCollection("mattresses"); setSwiper(null); }} className={isMattresses ? "rounded-full bg-avalon-red px-4 py-2 text-[11px] font-semibold text-white shadow-sm" : "rounded-full px-4 py-2 text-[11px] font-semibold text-gray-600 hover:text-avalon-black"}>Mattresses</button>
+            </div>
             <h2
               className="
                 mt-2.5
@@ -182,7 +189,7 @@ export default function HomeRange() {
                 text-avalon-black
               "
             >
-              Sofas for the way you live
+              {isMattresses ? "Mattresses for deeper rest" : "Sofas for the way you live"}
             </h2>
             <p
               className="
@@ -194,11 +201,12 @@ export default function HomeRange() {
                 text-gray-500
               "
             >
-              Discover new sofa silhouettes, inviting textures and thoughtful details made for
-              relaxed moments throughout your home.
+              {isMattresses
+                ? "Discover thoughtfully engineered mattresses with inviting comfort, supportive layers and restful sleep in mind."
+                : "Discover new sofa silhouettes, inviting textures and thoughtful details made for relaxed moments throughout your home."}
             </p>
             <Link
-              href="/furniture"
+              href={isMattresses ? "/mattresses" : "/furniture"}
               className="
                 mt-5
                 inline-flex
@@ -220,7 +228,7 @@ export default function HomeRange() {
                 sm:text-[13px]
               "
             >
-              Explore Sofa Collection
+              {isMattresses ? "Explore Mattress Collection" : "Explore Sofa Collection"}
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path
                   d="M3 8H13M13 8L9 4M13 8L9 12"
@@ -243,6 +251,7 @@ export default function HomeRange() {
               />
               <div className="home-featured-slider__track">
                 <Swiper
+                  key={activeCollection}
                   className="home-featured-swiper !overflow-hidden"
                   modules={[Autoplay]}
                   spaceBetween={12}
