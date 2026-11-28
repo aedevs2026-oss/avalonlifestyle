@@ -58,6 +58,12 @@ export default function PageHero({
           className={`object-cover ${imagePosition}`}
           sizes="100vw"
         />
+        <div className="pointer-events-none absolute bottom-6 right-6 z-10 hidden items-center gap-2 rounded-full border border-white/60 bg-white/75 px-3 py-2 shadow-md backdrop-blur-md sm:flex">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="text-[#9c744c]">
+            <path d="M12 2.75L14.5 9.5L21.25 12L14.5 14.5L12 21.25L9.5 14.5L2.75 12L9.5 9.5L12 2.75Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+          </svg>
+          <span className="font-serif text-xs text-[#51463b]">Comfort, beautifully considered</span>
+        </div>
         {imageTagline && (
           <p
             className="pointer-events-none absolute right-[8%] top-10 z-10 max-w-[10rem] font-serif text-[1.5rem] italic leading-snug text-avalon-black/65 xl:right-[11%] xl:top-12 xl:text-[1.75rem]"
@@ -105,8 +111,15 @@ export default function PageHero({
           <div
             className={`flex min-h-[auto] flex-col justify-center py-10 md:py-14 lg:min-h-[560px] ${textColumnClassName} lg:py-16 lg:pr-8`}
           >
-            {label && <span className="label-red mb-4">{label}</span>}
-            <h1 className="mb-5 font-serif text-[2.1rem] leading-[1.14] text-avalon-black sm:text-4xl md:text-5xl lg:text-[3.25rem]">
+            {label && (
+              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#e6d8c7] bg-white/70 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9c744c]">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2.75L14.5 9.5L21.25 12L14.5 14.5L12 21.25L9.5 14.5L2.75 12L9.5 9.5L12 2.75Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+                </svg>
+                {label}
+              </span>
+            )}
+            <h1 className="mb-5 max-w-[12ch] font-serif text-[2.2rem] leading-[1.08] tracking-[-0.025em] text-[#29241f] sm:text-4xl md:text-5xl lg:text-[3.45rem]">
               {title}
               {highlight && (
                 <>
@@ -162,6 +175,12 @@ export default function PageHero({
             className={`object-cover ${imagePosition} ${mobileImagePositionClass}`}
             sizes="100vw"
           />
+          <div className="pointer-events-none absolute bottom-6 right-6 z-10 hidden items-center gap-2 rounded-full border border-white/60 bg-white/75 px-3 py-2 shadow-md backdrop-blur-md sm:flex">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="text-[#9c744c]">
+            <path d="M12 2.75L14.5 9.5L21.25 12L14.5 14.5L12 21.25L9.5 14.5L2.75 12L9.5 9.5L12 2.75Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+          </svg>
+          <span className="font-serif text-xs text-[#51463b]">Comfort, beautifully considered</span>
+        </div>
           {imageTagline && (
             <p
               className="pointer-events-none absolute right-4 top-5 z-10 max-w-[8rem] font-serif text-xl italic leading-snug text-avalon-black/65 sm:text-2xl"
