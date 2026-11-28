@@ -74,12 +74,15 @@ export default function HomeHero() {
           className="object-cover object-[62%_center] transition-opacity duration-700"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#f8f5f0] via-[#f8f5f0]/95 to-transparent" />
-        <div className="home-hero-premium__image-badge absolute bottom-12 right-[8%] z-10 flex items-center gap-3 rounded-full border border-white/60 bg-white/75 px-4 py-3 shadow-lg backdrop-blur-md">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f1e5d5] text-[#9c744c]"><SparkleIcon /></span>
-          <span className="pr-2">
-            <span className="block text-[9px] font-semibold uppercase tracking-[0.2em] text-[#9c744c]">Avalon Living</span>
-            <span className="mt-0.5 block font-serif text-sm text-[#29241f]">{slide.imageLabel}</span>
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,#f8f5f0_0%,rgba(248,245,240,0.98)_27%,rgba(248,245,240,0.88)_39%,rgba(248,245,240,0.42)_54%,rgba(248,245,240,0.06)_70%,transparent_80%)]" />
+        <div className="absolute inset-y-0 left-[38%] z-[1] w-[18%] bg-gradient-to-r from-[#f8f5f0]/60 via-[#f8f5f0]/20 to-transparent blur-2xl" />
+        <div className="home-hero-premium__image-badge absolute bottom-10 right-[7%] z-10 flex items-center gap-3 rounded-2xl border border-white/70 bg-white/85 px-5 py-3.5 shadow-[0_16px_44px_rgba(43,31,19,0.14)] backdrop-blur-xl">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#f0d8d8] bg-white text-[#ed1c24]">
+            <span className="relative block text-[11px] font-black leading-none tracking-[-0.08em]">A<span className="absolute -right-1 -top-1.5 h-2 w-2 bg-[#ed1c24]" /></span>
+          </span>
+          <span className="pr-1">
+            <span className="block text-[10px] font-black uppercase tracking-[0.16em] text-[#ed1c24]">AVALON <span className="text-[#191919]">LIFESTYLE</span></span>
+            <span className="mt-1 block font-serif text-sm text-[#29241f]">{slide.imageLabel}</span>
           </span>
         </div>
       </div>
@@ -97,8 +100,8 @@ export default function HomeHero() {
             className="object-cover object-[62%_center]"
             sizes="100vw"
           />
-          <div className="absolute bottom-4 right-4 flex items-center gap-2 rounded-full border border-white/60 bg-white/80 px-3 py-2 shadow-md backdrop-blur-md">
-            <SparkleIcon className="text-[#9c744c]" />
+          <div className="absolute bottom-4 right-4 flex items-center gap-2 rounded-xl border border-white/70 bg-white/88 px-3 py-2 shadow-md backdrop-blur-md">
+            <span className="text-[10px] font-black uppercase tracking-wide text-[#ed1c24]">AVALON</span>
             <span className="font-serif text-xs text-[#29241f]">{slide.imageLabel}</span>
           </div>
         </div>
